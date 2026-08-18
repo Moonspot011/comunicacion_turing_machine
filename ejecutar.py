@@ -28,6 +28,7 @@ from maquina2_oscilador import transiciones_oscilador
 from maquina3_demodulador import transiciones_demodulador_v2
 from maquina4_oscilador import transiciones_oscilador_rx
 from maquina5_filtro import transiciones_filtro
+from maquina6_verificador import transiciones_verificador
 
 
 def correr_maquina(nombre, transiciones, entrada, verbose=False):
@@ -111,13 +112,28 @@ def main():
     )
 
     # -----------------------------------------------------
-    # 5. VERIFICACION FINAL
+    # 5. VERIFICACION DE INTEGRIDAD (checksum: #0 == #1)
+    # -----------------------------------------------------
+    print("\n--- VERIFICACION DE INTEGRIDAD ---")
+
+    _, integridad_recuperado = correr_maquina(
+        "Maquina 6 - Verificador (#0 == #1)",
+        transiciones_verificador,
+        mensaje_recuperado,
+    )
+    print(f"¿Mensaje recuperado tiene igual cantidad de 0s y 1s? "
+          f"{'SI' if integridad_recuperado else 'NO'}")
+
+    # -----------------------------------------------------
+    # 6. VERIFICACION FINAL
     # -----------------------------------------------------
     print("\n" + "=" * 60)
     print(f"MENSAJE ORIGINAL:   {mensaje}")
     print(f"MENSAJE RECUPERADO: {mensaje_recuperado}")
     exito = mensaje == mensaje_recuperado
-    print(f"¿Transmision exitosa? {'SI ✅' if exito else 'NO ❌'}")
+    print(f"¿Transmision exitosa (mensajes identicos)? {'SI ✅' if exito else 'NO ❌'}")
+    print(f"¿Integridad del mensaje recuperado (checksum)? "
+          f"{'SI ✅' if integridad_recuperado else 'NO ❌'}")
     print("=" * 60)
 
 
